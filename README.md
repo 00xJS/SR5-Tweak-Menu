@@ -8,8 +8,11 @@ Saints Row 1, brought to the reboot. Work in progress.
 
 ## Install
 
-1. Download this repository (**Code > Download ZIP**) and unzip it.
-2. Build the host: run `host\build.bat` (needs Visual Studio 2022 with
+1. Download the zip from the
+   [latest release](https://github.com/00xJS/SR5-Tweak-Menu/releases/latest)
+   and unzip it. The host is already built.
+2. Only if you downloaded the source instead: build the host with
+   `host\build.bat` (needs Visual Studio 2022 with
    **Desktop development with C++**).
 3. Run `install.bat`. Give it the game's `sr5` folder as an argument if the
    game isn't in Epic's default folder. It puts `dinput8.dll` (the host) next
