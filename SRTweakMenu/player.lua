@@ -5013,7 +5013,8 @@ function P.load_places()
   if not f then return end
   for line in f:lines() do
     local name, x, y, z = line:match("^(.-)\t([%-%d%.]+)\t([%-%d%.]+)\t([%-%d%.]+)$")
-    if name then P.places[#P.places + 1] = { name = name, x = tonumber(x), y = tonumber(y), z = tonumber(z) } end
+    -- (the pattern also lets "1.2.3" and "-" through: not numbers, and save_places would stop on them with the file already emptied)
+    if name and tonumber(x) and tonumber(y) and tonumber(z) then P.places[#P.places + 1] = { name = name, x = tonumber(x), y = tonumber(y), z = tonumber(z) } end
   end
   f:close()
 end

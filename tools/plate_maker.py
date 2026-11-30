@@ -552,7 +552,11 @@ def main():
     if a.install:
         import shutil
         game = os.path.dirname(DATA)
-        shutil.copyfile(rep['patch'], os.path.join(DATA, 'sr_boot', 'sr_boot_patch.vpp_pc'))
+        dst = os.path.join(DATA, 'sr_boot', 'sr_boot_patch.vpp_pc')
+        # The patch slot is shared: whatever another mod (or an update) put there is kept once, beside it.
+        if os.path.exists(dst) and not os.path.exists(dst + '.bak'):
+            shutil.copyfile(dst, dst + '.bak'); print('kept the patch that was there as ' + dst + '.bak')
+        shutil.copyfile(rep['patch'], dst)
         os.makedirs(os.path.join(game, 'TweakMenu'), exist_ok=True)
         shutil.copyfile(os.path.join(a.out, 'custom_plates.txt'), os.path.join(game, 'TweakMenu', 'custom_plates.txt'))
         print('installed: start the game, then Vehicles > License plates > Custom plate')
